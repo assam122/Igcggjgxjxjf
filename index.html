@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فهرس ENT - جامعة 21 سبتمبر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background-color: #F0F4F9; margin: 0; direction: rtl; -webkit-font-smoothing: antialiased; }
+        .glass-header { position: sticky; top: 0; z-index: 50; background: rgba(240, 244, 249, 0.82); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .premium-card { background: white; border-radius: 1.5rem; border: 1px solid rgba(0,0,0,0.03); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        #app { display: block; opacity: 1; transition: opacity 0.2s; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- الرأس -->
+        <header class="glass-header px-5 py-4">
+            <div class="max-w-xl mx-auto flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 bg-[#2D65FF] text-white rounded-xl flex items-center justify-center shadow-md shadow-blue-500/20"><i data-lucide="stethoscope" size="20"></i></div>
+                <div>
+                    <h1 class="text-sm font-bold text-slate-800 leading-none mb-1">جامعة 21 سبتمبر</h1>
+                    <p class="text-[9px] font-black text-[#2D65FF] opacity-60 uppercase">فهرس ENT • الدفعة 6</p>
+                </div>
+            </div>
+            <div class="max-w-xl mx-auto relative">
+                <i data-lucide="search" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" size="16"></i>
+                <input type="text" id="searchInput" placeholder="ابحث بسرعة عن محاضرة أو دكتور..." class="w-full bg-white border border-slate-200 rounded-xl py-3 pr-11 pl-4 text-sm outline-none focus:ring-4 focus:ring-blue-500/5 transition-all">
+            </div>
+        </header>
+
+        <!-- المحتوى -->
+        <main class="max-w-xl mx-auto px-5 pt-6 pb-12">
+            <div class="mb-6 p-5 bg-[#2D65FF] rounded-2xl text-white flex justify-between items-center shadow-lg shadow-blue-500/10">
+                <div>
+                    <h2 class="text-lg font-bold leading-none mb-1">مركز المحاضرات الذكي</h2>
+                    <p class="text-[10px] opacity-80 font-bold uppercase">قسم الـ ENT - متاح الآن</p>
+                </div>
+                <i data-lucide="book-open" class="opacity-30" size="24"></i>
+            </div>
+            
+            <div id="lectureList" class="space-y-4">
+                <!-- المحاضرات تظهر هنا فوراً -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const lectures = [
+            { id: 1, title: "Anatomy & physiology of ear", doctor: "د.فؤاد شمسان", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/58", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/56", type: 'recording' }, { label: "الملزمة", url: "https://t.me/september216thbatchENT/55", type: 'materials' } ] },
+            { id: 2, title: "Symptomatology & examination of Ear", doctor: "د.فؤاد شمسان", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/59", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/57", type: 'recording' }, { label: "الملزمة", url: "https://t.me/september216thbatchENT/55", type: 'materials' } ] },
+            { id: 3, title: "Otosclerosis & Facial nerve", doctor: "د.حنان داؤود", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/75", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/60", type: 'recording' }, { label: "الملزمة", url: "https://t.me/september216thbatchENT/73", type: 'materials' } ] },
+            { id: 4, title: "Diseases of Inner ear & Nose", doctor: "د.حنان داؤود", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/74", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/62", type: 'recording' }, { label: "الملزمة", url: "https://t.me/september216thbatchENT/73", type: 'materials' } ] },
+            { id: 5, title: "Diseases of External Ear", doctor: "د. ضياء السروري", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/77", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/63", type: 'recording' }, { label: "الملزمة", url: "https://t.me/september216thbatchENT/78", type: 'materials' } ] },
+            { id: 6, title: "Acute Otitis media", doctor: "د.زيد المراني", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/110", type: 'report' }, { label: "الملزمة", url: "https://t.me/september216thbatchENT/101", type: 'materials' } ] },
+            { id: 7, title: "Anatomy of the larynx", doctor: "د.خالد عثرب", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/87", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/79", type: 'recording' } ] },
+            { id: 8, title: "Tracheostomy", doctor: "د.خالد عثرب", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/88", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/80", type: 'recording' } ] },
+            { id: 9, title: "Diseases of Larynx", doctor: "د.سلوى الحمادي", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/89", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/81", type: 'recording' } ] },
+            { id: 10, title: "Rhinosinusitis", doctor: "د.نجلاء المقالح", links: [ { label: "التقرير", url: "https://t.me/september216thbatchENT/91", type: 'report' }, { label: "التسجيل", url: "https://t.me/september216thbatchENT/90", type: 'recording' } ] }
+        ];
+
+        const config = {
+            report: { i: 'file-text', c: 'bg-emerald-50 text-emerald-600', l: 'تقرير' },
+            recording: { i: 'mic', c: 'bg-indigo-50 text-indigo-600', l: 'تسجيل' },
+            materials: { i: 'book-open', c: 'bg-blue-50 text-blue-600', l: 'ملزمة' },
+            default: { i: 'folder', c: 'bg-slate-50 text-slate-500', l: 'محتوى' }
+        };
+
+        function render(list) {
+            const container = document.getElementById('lectureList');
+            container.innerHTML = list.map(l => `
+                <div class="premium-card p-5">
+                    <div class="mb-4">
+                        <span class="text-[9px] font-black bg-[#2D65FF] text-white px-2.5 py-1 rounded-lg mb-2 inline-block">محاضرة ${l.id}</span>
+                        <h4 class="text-md font-bold text-slate-800 leading-tight mb-0.5">${l.title}</h4>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase">د. ${l.doctor}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        ${l.links.map(link => {
+                            const d = config[link.type] || config.default;
+                            return `
+                                <a href="${link.url}" target="_blank" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50/50 hover:bg-white border border-transparent hover:border-blue-100 transition-all active:scale-95">
+                                    <div class="w-9 h-9 rounded-xl flex items-center justify-center ${d.c} shrink-0"><i data-lucide="${d.i}" size="16"></i></div>
+                                    <div class="min-w-0">
+                                        <span class="text-[8px] font-bold text-slate-300 block leading-none mb-1 capitalize">${d.l}</span>
+                                        <span class="text-[10px] font-black text-slate-700 truncate block">${link.label}</span>
+                                    </div>
+                                </a>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // تشغيل فوري بدون أي تأخير
+        render(lectures);
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const filtered = lectures.filter(l => l.title.toLowerCase().includes(q) || l.doctor.includes(q));
+            render(filtered);
+        });
+    </script>
+</body>
+</html>
